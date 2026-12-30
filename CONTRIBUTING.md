@@ -15,7 +15,8 @@ pnpm dev         # demo site
 1. Create `components/ui/whatsapp/your-component.tsx`
 2. Add a story in `stories/whatsapp/`
 3. Register in `registry.json` — list every local file it imports under `files` and every npm package under `dependencies`
-4. Run `pnpm build && pnpm registry:test` to install each component into an empty project and build it (CI runs this too)
+4. Show it on the demo site — add it to `CATEGORY_ORDER` in `app/page.tsx` and give it a preview in `components/component-preview.tsx` (the build fails otherwise)
+5. Run `pnpm build && pnpm registry:test` to install each component into an empty project and build it (CI runs this too)
 
 ## Guidelines
 

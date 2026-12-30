@@ -9,8 +9,8 @@ import { ThemeToggle } from "@/components/theme-toggle";
 const installCommand = (name: string) => `npx shadcn@latest add @wa-ui/${name}`;
 
 const CATEGORY_ORDER = [
-  { label: "Chat", names: ["chat-bubble", "chat-header", "chat-list-item", "chat-menu", "message-input", "message-status", "date-separator", "typing-indicator"] },
-  { label: "Media", names: ["image-bubble", "video-bubble", "voice-message-bubble", "file-attachment-bubble", "sticker-bubble"] },
+  { label: "Chat", names: ["chat-bubble", "chat-header", "chat-list-item", "chat-menu", "message-input", "emoji-picker", "reply-bar", "message-bubble", "message-actions", "message-text", "message-status", "date-separator", "typing-indicator"] },
+  { label: "Media", names: ["image-bubble", "video-bubble", "voice-message-bubble", "file-attachment-bubble", "sticker-bubble", "media-viewer"] },
   { label: "Templates & Interactive", names: ["template-bubble", "carousel-template", "interactive-button-bubble", "interactive-reply-bubble", "list-message-bubble", "cta-url-bubble", "call-permission"] },
   { label: "Extras", names: ["reaction", "reaction-pill", "action-button", "contact-bubble", "location-bubble", "reply-preview", "forwarded-label", "system-message-bubble", "unsupported-message-bubble"] },
 ];
@@ -18,6 +18,11 @@ const CATEGORY_ORDER = [
 export default function Home() {
   const items = getRegistryItems();
   const itemMap = new Map(items.map((i) => [i.name, i]));
+
+  // Fail the build instead of silently leaving a component off the site.
+  const listed = new Set(CATEGORY_ORDER.flatMap((c) => c.names));
+  const missing = items.filter((i) => !listed.has(i.name)).map((i) => i.name);
+  if (missing.length) throw new Error(`Not in CATEGORY_ORDER: ${missing.join(", ")}`);
 
   return (
     <div className="min-h-screen bg-page-bg text-page-fg">

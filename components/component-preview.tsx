@@ -31,8 +31,70 @@ import { ReplyPreview } from "@/components/ui/whatsapp/reply-preview";
 import { ForwardedLabel } from "@/components/ui/whatsapp/forwarded-label";
 import { SystemMessageBubble } from "@/components/ui/whatsapp/system-message-bubble";
 import { UnsupportedMessageBubble } from "@/components/ui/whatsapp/unsupported-message-bubble";
+import { MessageBubble } from "@/components/ui/whatsapp/message-bubble";
+import { MessageActions } from "@/components/ui/whatsapp/message-actions";
+import { ReplyBar } from "@/components/ui/whatsapp/reply-bar";
+import { EmojiPicker } from "@/components/ui/whatsapp/emoji-picker";
+import { MessageText } from "@/components/ui/whatsapp/message-text";
+import { MediaViewer } from "@/components/ui/whatsapp/media-viewer";
 
 const IMG = "https://picsum.photos/seed/wa-ui-preview/400/280";
+
+const GALLERY = ["a", "b", "c", "d"].map((s) => `https://picsum.photos/seed/wa-ui-${s}/800/600`);
+
+function MessageActionsPreview() {
+  const [reaction, setReaction] = useState("");
+  return (
+    <MessageBubble variant="incoming" reactions={reaction ? [{ emoji: reaction }] : []}>
+      <MessageActions
+        variant="incoming"
+        selectedReaction={reaction}
+        onReact={setReaction}
+        actions={[{ label: "Reply" }, { label: "Copy" }, { label: "Delete", danger: true }]}
+      >
+        <ChatBubble variant="incoming" timestamp="10:24" showTail>Right-click or long-press me</ChatBubble>
+      </MessageActions>
+    </MessageBubble>
+  );
+}
+
+function ReplyBarPreview() {
+  const [replying, setReplying] = useState(true);
+  return (
+    <div className="space-y-2">
+      {!replying && (
+        <div className="flex justify-center">
+          <ActionButton onClick={() => setReplying(true)}>Reply</ActionButton>
+        </div>
+      )}
+      <div>
+        {replying && <ReplyBar author="Alice" body="Are you free today?" onCancel={() => setReplying(false)} />}
+        <MessageInput placeholder="Type a message" />
+      </div>
+    </div>
+  );
+}
+
+function EmojiPickerPreview() {
+  const [text, setText] = useState("");
+  return (
+    <MessageInput
+      value={text}
+      onValueChange={setText}
+      leftActions={<EmojiPicker onSelect={(emoji) => setText((t) => t + emoji)} />}
+    />
+  );
+}
+
+function MediaViewerPreview() {
+  const [open, setOpen] = useState<number | null>(null);
+  return (
+    <>
+      <ImageBubble variant="incoming" images={GALLERY} timestamp="10:24" showTail onMediaClick={(i) => setOpen(i)} />
+      <MediaViewer title="Alice" items={GALLERY.map((src) => ({ src }))} index={open} onIndexChange={setOpen} />
+    </>
+  );
+}
 
 const PREVIEWS: Record<string, () => React.ReactNode> = {
   "chat-bubble": () => (
@@ -260,6 +322,25 @@ const PREVIEWS: Record<string, () => React.ReactNode> = {
       <UnsupportedMessageBubble variant="outgoing" timestamp="10:25" status="read" showTail />
     </div>
   ),
+  "message-bubble": () => (
+    <div className="space-y-1">
+      <MessageBubble variant="incoming" reactions={[{ emoji: "🔥" }]}>
+        <ChatBubble variant="incoming" timestamp="10:24" showTail>We just shipped it!</ChatBubble>
+      </MessageBubble>
+      <MessageBubble variant="outgoing" reactions={[{ emoji: "❤️", count: 3, reacted: true }, { emoji: "👍", count: 1 }]}>
+        <ChatBubble variant="outgoing" timestamp="10:25" status="read" showTail>Congrats, team</ChatBubble>
+      </MessageBubble>
+    </div>
+  ),
+  "message-actions": () => <MessageActionsPreview />,
+  "reply-bar": () => <ReplyBarPreview />,
+  "emoji-picker": () => <EmojiPickerPreview />,
+  "message-text": () => (
+    <ChatBubble variant="incoming" timestamp="10:24" showTail>
+      <MessageText text={"*Order shipped* 🚚\n_Arrives Friday_, ~Monday~\nCode: `WA-1234`\nhttps://example.com/track"} />
+    </ChatBubble>
+  ),
+  "media-viewer": () => <MediaViewerPreview />,
 };
 
 const CODE_SNIPPETS: Record<string, string> = {
@@ -426,6 +507,62 @@ const CODE_SNIPPETS: Record<string, string> = {
   timestamp="10:24"
   showTail
 />`,
+  "message-bubble": `<MessageBubble variant="incoming" reactions={[{ emoji: "🔥" }]}>
+  <ChatBubble variant="incoming" timestamp="10:24" showTail>
+    We just shipped it!
+  </ChatBubble>
+</MessageBubble>`,
+  "message-actions": `const [reaction, setReaction] = useState("");
+
+<MessageActions
+  variant="incoming"
+  selectedReaction={reaction}
+  onReact={setReaction}
+  actions={[
+    { label: "Reply" },
+    { label: "Copy" },
+    { label: "Delete", danger: true },
+  ]}
+>
+  <ChatBubble variant="incoming" timestamp="10:24" showTail>
+    Right-click or long-press me
+  </ChatBubble>
+</MessageActions>`,
+  "reply-bar": `const [replying, setReplying] = useState(true);
+
+{replying && (
+  <ReplyBar
+    author="Alice"
+    body="Are you free today?"
+    onCancel={() => setReplying(false)}
+  />
+)}
+<MessageInput placeholder="Type a message" />`,
+  "emoji-picker": `const [text, setText] = useState("");
+
+<MessageInput
+  value={text}
+  onValueChange={setText}
+  leftActions={
+    <EmojiPicker onSelect={(emoji) => setText((t) => t + emoji)} />
+  }
+/>`,
+  "message-text": `<ChatBubble variant="incoming" timestamp="10:24" showTail>
+  <MessageText text="*Order shipped* https://example.com/track" />
+</ChatBubble>`,
+  "media-viewer": `const [open, setOpen] = useState<number | null>(null);
+
+<ImageBubble
+  variant="incoming"
+  images={photos}
+  onMediaClick={(i) => setOpen(i)}
+/>
+<MediaViewer
+  title="Alice"
+  items={photos.map((src) => ({ src }))}
+  index={open}
+  onIndexChange={setOpen}
+/>`,
 };
 
 function CodeCopyButton({ text }: { text: string }) {
@@ -450,7 +587,7 @@ export function ComponentPreview({ name }: { name: string }) {
   const [showCode, setShowCode] = useState(false);
   const render = PREVIEWS[name];
   const code = CODE_SNIPPETS[name];
-  if (!render) return null;
+  if (!render) throw new Error(`No preview for "${name}" in component-preview.tsx`);
 
   const bgClass = NO_WALLPAPER.has(name)
     ? "rounded-lg overflow-hidden p-3"
