@@ -16,6 +16,16 @@
           "target": "components/ui/whatsapp/chat-bubble.tsx"
         },
         {
+          "path": "components/ui/whatsapp/message-status.tsx",
+          "type": "registry:component",
+          "target": "components/ui/whatsapp/message-status.tsx"
+        },
+        {
+          "path": "components/ui/whatsapp/reaction.tsx",
+          "type": "registry:component",
+          "target": "components/ui/whatsapp/reaction.tsx"
+        },
+        {
           "path": "components/ui/whatsapp/styles/whatsapp.css",
           "type": "registry:file",
           "target": "components/ui/whatsapp/styles/whatsapp.css"
@@ -33,6 +43,11 @@
           "path": "components/ui/whatsapp/chat-list-item.tsx",
           "type": "registry:component",
           "target": "components/ui/whatsapp/chat-list-item.tsx"
+        },
+        {
+          "path": "components/ui/whatsapp/message-status.tsx",
+          "type": "registry:component",
+          "target": "components/ui/whatsapp/message-status.tsx"
         },
         {
           "path": "components/ui/whatsapp/styles/whatsapp.css",
@@ -186,6 +201,11 @@
           "target": "components/ui/whatsapp/voice-message-bubble.tsx"
         },
         {
+          "path": "components/ui/whatsapp/message-status.tsx",
+          "type": "registry:component",
+          "target": "components/ui/whatsapp/message-status.tsx"
+        },
+        {
           "path": "components/ui/whatsapp/styles/whatsapp.css",
           "type": "registry:file",
           "target": "components/ui/whatsapp/styles/whatsapp.css"
@@ -206,6 +226,11 @@
           "target": "components/ui/whatsapp/file-attachment-bubble.tsx"
         },
         {
+          "path": "components/ui/whatsapp/message-status.tsx",
+          "type": "registry:component",
+          "target": "components/ui/whatsapp/message-status.tsx"
+        },
+        {
           "path": "components/ui/whatsapp/styles/whatsapp.css",
           "type": "registry:file",
           "target": "components/ui/whatsapp/styles/whatsapp.css"
@@ -217,6 +242,7 @@
       "type": "registry:component",
       "title": "Template Bubble",
       "description": "WhatsApp Business template message bubble supporting text/image/video/document/location headers and url/phone/quick_reply/copy_code/flow/call_permission buttons.",
+      "dependencies": ["@base-ui/react"],
       "registryDependencies": [],
       "files": [
         {
@@ -230,39 +256,9 @@
           "target": "components/ui/whatsapp/message-status.tsx"
         },
         {
-          "path": "public/wa-header-image.png",
-          "type": "registry:file",
-          "target": "public/wa-header-image.png"
-        },
-        {
-          "path": "public/wa-header-video.png",
-          "type": "registry:file",
-          "target": "public/wa-header-video.png"
-        },
-        {
-          "path": "public/wa-header-document.png",
-          "type": "registry:file",
-          "target": "public/wa-header-document.png"
-        },
-        {
-          "path": "public/wa-header-location.png",
-          "type": "registry:file",
-          "target": "public/wa-header-location.png"
-        },
-        {
-          "path": "public/wa-icon-url.png",
-          "type": "registry:file",
-          "target": "public/wa-icon-url.png"
-        },
-        {
-          "path": "public/wa-icon-phone.png",
-          "type": "registry:file",
-          "target": "public/wa-icon-phone.png"
-        },
-        {
-          "path": "public/wa-icon-flow.png",
-          "type": "registry:file",
-          "target": "public/wa-icon-flow.png"
+          "path": "components/ui/whatsapp/template-icons.tsx",
+          "type": "registry:component",
+          "target": "components/ui/whatsapp/template-icons.tsx"
         },
         {
           "path": "components/ui/whatsapp/styles/whatsapp.css",
@@ -288,6 +284,16 @@
           "path": "components/ui/whatsapp/template-bubble.tsx",
           "type": "registry:component",
           "target": "components/ui/whatsapp/template-bubble.tsx"
+        },
+        {
+          "path": "components/ui/whatsapp/message-status.tsx",
+          "type": "registry:component",
+          "target": "components/ui/whatsapp/message-status.tsx"
+        },
+        {
+          "path": "components/ui/whatsapp/template-icons.tsx",
+          "type": "registry:component",
+          "target": "components/ui/whatsapp/template-icons.tsx"
         },
         {
           "path": "components/ui/whatsapp/styles/whatsapp.css",
@@ -465,6 +471,18 @@
       "description": "WhatsApp-style emoji reaction display — single reaction with count or overlapping multi-reaction group.",
       "registryDependencies": [],
       "files": [
+        { "path": "components/ui/whatsapp/reaction.tsx", "type": "registry:component", "target": "components/ui/whatsapp/reaction.tsx" },
+        { "path": "components/ui/whatsapp/styles/whatsapp.css", "type": "registry:file", "target": "components/ui/whatsapp/styles/whatsapp.css" }
+      ]
+    },
+    {
+      "name": "message-bubble",
+      "type": "registry:component",
+      "title": "Message Bubble",
+      "description": "Wrapper that attaches emoji reactions to the bottom corner of any bubble component.",
+      "registryDependencies": [],
+      "files": [
+        { "path": "components/ui/whatsapp/message-bubble.tsx", "type": "registry:component", "target": "components/ui/whatsapp/message-bubble.tsx" },
         { "path": "components/ui/whatsapp/reaction.tsx", "type": "registry:component", "target": "components/ui/whatsapp/reaction.tsx" },
         { "path": "components/ui/whatsapp/styles/whatsapp.css", "type": "registry:file", "target": "components/ui/whatsapp/styles/whatsapp.css" }
       ]
