@@ -4,10 +4,9 @@ import { ChatAnimation } from "@/components/chat-animation";
 import { ComponentPreview } from "@/components/component-preview";
 import { ThemeToggle } from "@/components/theme-toggle";
 
-const BASE_URL =
-  process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "https://ui.meta-cloud-api.site";
+// `@wa-ui` is listed in shadcn's public registry index, so the CLI resolves it
+// without any `registries` entry in the user's components.json.
+const installCommand = (name: string) => `npx shadcn@latest add @wa-ui/${name}`;
 
 const CATEGORY_ORDER = [
   { label: "Chat", names: ["chat-bubble", "chat-header", "chat-list-item", "chat-menu", "message-input", "message-status", "date-separator", "typing-indicator"] },
@@ -73,9 +72,9 @@ export default function Home() {
                 <p className="text-xs text-page-muted uppercase tracking-wider mb-2 font-medium">Quick install</p>
                 <div className="flex items-center gap-2 rounded-xl bg-page-code-bg border border-page-accent/20 px-4 py-3 max-w-lg shadow-sm">
                   <code className="text-sm font-mono text-page-accent flex-1 truncate">
-                    npx shadcn@latest add {BASE_URL}/r/chat-bubble.json
+                    {installCommand("chat-bubble")}
                   </code>
-                  <CopyButton text={`npx shadcn@latest add ${BASE_URL}/r/chat-bubble.json`} />
+                  <CopyButton text={installCommand("chat-bubble")} />
                 </div>
                 <p className="text-xs text-page-muted mt-2">Each component is independent. Install only what you need.</p>
               </div>
@@ -136,7 +135,7 @@ export default function Home() {
               {category.names.map((name) => {
                 const item = itemMap.get(name);
                 if (!item) return null;
-                const installCmd = `npx shadcn@latest add ${BASE_URL}/r/${item.name}.json`;
+                const installCmd = installCommand(item.name);
                 return (
                   <div key={item.name} className="group flex flex-col rounded-xl border border-page-border bg-page-card hover:border-page-muted/30 hover:bg-page-card-hover hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/5 dark:hover:shadow-black/25 transition-[border-color,background-color,transform,box-shadow] duration-200 overflow-hidden">
                     {/* Live preview — not wrapped in <Link> to avoid nested <a> from interactive previews */}
