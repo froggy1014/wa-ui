@@ -65,6 +65,8 @@ export interface TemplateBubbleProps
   status?: MessageStatus;
   /** Bubble tail on the last message of a group (templates without buttons) */
   showTail?: boolean;
+  /** Called when a button is tapped, with the button as passed in. Links and copying still work. */
+  onButtonClick?: (button: TemplateButton) => void;
   /** Override the default `<a>` element for URL/phone buttons (e.g. Next.js Link) */
   renderAction?: (props: { href: string; children: React.ReactNode; className: string; target?: string; rel?: string }) => React.ReactElement;
 }
@@ -176,13 +178,13 @@ const ICONS: Partial<Record<TemplateButton["type"], React.ReactNode>> = {
 
 // ─── Buttons ──────────────────────────────────────────────────────────────────
 
-function TemplateButtonRow({ button, renderAction }: { button: TemplateButton; renderAction?: TemplateBubbleProps["renderAction"] }) {
+function TemplateButtonRow({ button, renderAction, onButtonClick }: { button: TemplateButton } & Pick<TemplateBubbleProps, "renderAction" | "onButtonClick">) {
   const [copied, setCopied] = React.useState(false);
   const base = "flex w-full items-center justify-center gap-1.5 py-[10px] text-[14px] font-medium text-wa-emerald-500";
 
   if (button.type === "call_permission") {
     return (
-      <Button className={cn(base, "flex-col gap-0.5 py-3 text-wa-text-primary")}>
+      <Button onClick={() => onButtonClick?.(button)} className={cn(base, "flex-col gap-0.5 py-3 text-wa-text-primary")}>
         <div className="flex items-center gap-2">
           <div className="flex h-9 w-9 items-center justify-center rounded-full bg-wa-emerald-500 text-white">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
@@ -206,13 +208,14 @@ function TemplateButtonRow({ button, renderAction }: { button: TemplateButton; r
   const isCopyType = button.type === "copy_code" || button.type === "otp";
   const copyCode = isCopyType && "code" in button ? button.code : undefined;
 
-  const handleClick = copyCode
-    ? () => {
-        navigator.clipboard.writeText(copyCode);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-      }
-    : undefined;
+  const handleClick = () => {
+    if (copyCode) {
+      navigator.clipboard.writeText(copyCode);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }
+    onButtonClick?.(button);
+  };
 
   const buttonContent = (
     <>
@@ -264,7 +267,7 @@ function TemplateButtonRow({ button, renderAction }: { button: TemplateButton; r
 // ─── Main component ───────────────────────────────────────────────────────────
 
 const TemplateBubble = React.forwardRef<HTMLDivElement, TemplateBubbleProps>(
-  ({ className, variant = "incoming", header, body, footer, buttons = [], timestamp, status, showTail = false, renderAction, ...props }, ref) => {
+  ({ className, variant = "incoming", header, body, footer, buttons = [], timestamp, status, showTail = false, renderAction, onButtonClick, ...props }, ref) => {
     const hasButtons = buttons.length > 0;
     const isOutgoing = variant === "outgoing";
     // Buttons hang below the body, so a tail would point at nothing there.
@@ -320,7 +323,7 @@ const TemplateBubble = React.forwardRef<HTMLDivElement, TemplateBubbleProps>(
             <div className="border-t border-wa-border">
               {buttons.map((btn, i) => (
                 <div key={i} className={cn(i > 0 && "border-t border-wa-border")}>
-                  <TemplateButtonRow button={btn} renderAction={renderAction} />
+                  <TemplateButtonRow button={btn} renderAction={renderAction} onButtonClick={onButtonClick} />
                 </div>
               ))}
             </div>
