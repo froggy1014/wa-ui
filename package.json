@@ -13,7 +13,8 @@
     "lint": "eslint",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
-    "registry:build": "shadcn build"
+    "registry:build": "shadcn build",
+    "registry:test": "node scripts/test-registry.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.4.1",

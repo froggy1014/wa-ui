@@ -5,6 +5,16 @@ import { Button } from "@base-ui/react/button";
 import { cn } from "@/lib/utils";
 import "@/components/ui/whatsapp/styles/whatsapp.css";
 import { type MessageStatus, MessageStatusIcon } from "./message-status";
+import {
+  DocumentPlaceholderIcon,
+  ExternalLinkIcon,
+  FlowIcon,
+  ImagePlaceholderIcon,
+  LocationPlaceholderIcon,
+  PhoneIcon,
+  ReplyIcon,
+  VideoPlaceholderIcon,
+} from "./template-icons";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -87,7 +97,7 @@ function ImageHeader({ imageUrl }: { imageUrl?: string }) {
         <img src={imageUrl} alt="" className="h-full w-full object-cover" />
       ) : (
         <div className="flex h-full items-center justify-center">
-          <img src="/wa-header-image.png" width={60} height={60} alt="" style={{ filter: "var(--wa-placeholder-icon)" }} />
+          <ImagePlaceholderIcon width={60} height={60} style={{ filter: "var(--wa-placeholder-icon)" }} />
         </div>
       )}
     </div>
@@ -101,7 +111,7 @@ function VideoHeader({ videoUrl }: { videoUrl?: string }) {
         <video src={videoUrl} className="h-full w-full object-cover" />
       ) : (
         <div className="flex h-full items-center justify-center">
-          <img src="/wa-header-video.png" width={60} height={60} alt="" />
+          <VideoPlaceholderIcon width={60} height={60} className="text-white" />
         </div>
       )}
     </div>
@@ -111,7 +121,7 @@ function VideoHeader({ videoUrl }: { videoUrl?: string }) {
 function DocumentHeader({ documentName }: { documentName?: string }) {
   return (
     <div className="flex h-[130px] w-full flex-col items-center justify-center gap-2 rounded-t-lg" style={{ backgroundColor: "var(--wa-placeholder-bg)" }}>
-      <img src="/wa-header-document.png" width={52} height={52} alt="" style={{ filter: "var(--wa-placeholder-icon)" }} />
+      <DocumentPlaceholderIcon width={52} height={52} style={{ filter: "var(--wa-placeholder-icon)" }} />
       {documentName && (
         <span className="text-[12px]" style={{ color: "var(--wa-icon-lighter)" }}>{documentName}</span>
       )}
@@ -126,7 +136,7 @@ function LocationHeader({ location }: { location?: LocationHeader }) {
         <img src={location.imageUrl} alt="" className="h-full w-full object-cover" />
       ) : (
         <div className="flex h-full items-center justify-center">
-          <img src="/wa-header-location.png" width={60} height={60} alt="" style={{ filter: "var(--wa-placeholder-icon)" }} />
+          <LocationPlaceholderIcon width={60} height={60} style={{ filter: "var(--wa-placeholder-icon)" }} />
         </div>
       )}
       {(location?.name || location?.address) && (
@@ -146,11 +156,11 @@ function LocationHeader({ location }: { location?: LocationHeader }) {
 // ─── Icons ────────────────────────────────────────────────────────────────────
 
 const ICONS: Partial<Record<TemplateButton["type"], React.ReactNode>> = {
-  url:          <img src="/wa-icon-url.png"   width={16} height={16} alt="" style={{ filter: "var(--wa-btn-icon-filter)" }} />,
-  phone_number: <img src="/wa-icon-phone.png" width={16} height={16} alt="" style={{ filter: "var(--wa-btn-icon-filter)" }} />,
-  quick_reply:  <img src="/wa-icon-phone.png" width={16} height={16} alt="" style={{ filter: "var(--wa-btn-icon-filter)" }} />,
-  flow:         <img src="/wa-icon-flow.png"  width={16} height={16} alt="" style={{ filter: "var(--wa-btn-icon-filter)" }} />,
-  catalog:      <img src="/wa-icon-url.png"   width={16} height={16} alt="" style={{ filter: "var(--wa-btn-icon-filter)" }} />,
+  url:          <ExternalLinkIcon width={16} height={16} style={{ filter: "var(--wa-btn-icon-filter)" }} />,
+  phone_number: <PhoneIcon width={16} height={16} style={{ filter: "var(--wa-btn-icon-filter)" }} />,
+  quick_reply:  <ReplyIcon width={16} height={16} style={{ filter: "var(--wa-btn-icon-filter)" }} />,
+  flow:         <FlowIcon width={16} height={16} style={{ filter: "var(--wa-btn-icon-filter)" }} />,
+  catalog:      <ExternalLinkIcon width={16} height={16} style={{ filter: "var(--wa-btn-icon-filter)" }} />,
   // copy_code / otp — inline SVG clipboard icon
   copy_code: (
     <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style={{ filter: "var(--wa-btn-icon-filter)" }}>

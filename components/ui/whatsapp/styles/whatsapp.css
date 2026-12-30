@@ -294,7 +294,7 @@
   --wa-placeholder-bg: #ccd0d5;
   --wa-placeholder-icon: brightness(0) saturate(100%) invert(42%) sepia(9%) saturate(621%) hue-rotate(155deg) brightness(94%) contrast(87%);
 
-  /* Template button icon — converts PNG to wa-emerald-500 (#00a884) */
+  /* Template button icon — tints icons to wa-emerald-500 (#00a884) */
   --wa-btn-icon-filter: brightness(0) saturate(100%) invert(50%) sepia(97%) saturate(372%) hue-rotate(128deg) brightness(97%);
 
   /* === Additional Color Scales === */
@@ -404,7 +404,7 @@
   --wa-placeholder-bg: #2a3942;
   --wa-placeholder-icon: brightness(0) saturate(100%) invert(62%) sepia(10%) saturate(400%) hue-rotate(155deg) brightness(95%) contrast(85%);
 
-  /* Template button icon — converts PNG to wa-emerald-400 (#06cf9c) */
+  /* Template button icon — tints icons to wa-emerald-400 (#06cf9c) */
   --wa-btn-icon-filter: brightness(0) saturate(100%) invert(68%) sepia(60%) saturate(400%) hue-rotate(118deg) brightness(100%);
 
   /* === Semantic Text (dark) === */
