@@ -45,12 +45,14 @@ function DoubleCheckIcon({ className }: { className?: string }) {
 
 function ImageCell({
   src,
+  alt = "",
   overlay,
   className,
   naturalSize = false,
   onClick,
 }: {
   src: string;
+  alt?: string;
   overlay?: React.ReactNode;
   className?: string;
   naturalSize?: boolean;
@@ -73,8 +75,10 @@ function ImageCell({
       )}
 
       <img
+        // A server-rendered image can finish loading before React attaches onLoad.
+        ref={(img) => { if (img?.complete && img.naturalWidth > 0) setLoaded(true); }}
         src={src}
-        alt=""
+        alt={alt}
         onLoad={() => setLoaded(true)}
         className={cn(
           "w-full object-cover transition-opacity duration-300",
@@ -90,14 +94,14 @@ function ImageCell({
 
 // ─── Grid layouts ─────────────────────────────────────────────────────────────
 
-function ImageGrid({ items, onOpen }: { items: string[]; onOpen?: (index: number) => void }) {
+function ImageGrid({ items, alt, onOpen }: { items: string[]; alt?: string; onOpen?: (index: number) => void }) {
   const open = (i: number) => (onOpen ? () => onOpen(i) : undefined);
   const visible = items.slice(0, 4);
   const extra = items.length - 4;
   const count = visible.length;
 
   if (count === 1) {
-    return <ImageCell src={visible[0]} className="w-full max-h-[330px]" naturalSize onClick={open(0)} />;
+    return <ImageCell src={visible[0]} alt={alt} className="w-full max-h-[330px]" naturalSize onClick={open(0)} />;
   }
 
   const cellClass = "h-[165px] w-[165px]";
@@ -207,7 +211,7 @@ const ImageBubble = React.forwardRef<HTMLDivElement, ImageBubbleProps>(
           )}
           {/* Media / Grid */}
           <div className="relative">
-            <ImageGrid items={items} onOpen={onMediaClick ? (i) => onMediaClick(i, items[i]) : undefined} />
+            <ImageGrid items={items} alt={alt} onOpen={onMediaClick ? (i) => onMediaClick(i, items[i]) : undefined} />
             {isOutgoing && status === "sending" && <MediaSendingOverlay />}
 
             {/* Timestamp overlay (no caption) */}
