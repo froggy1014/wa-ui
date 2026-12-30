@@ -1,6 +1,5 @@
 "use client";
 
-import * as React from "react";
 import "@/components/ui/whatsapp/styles/whatsapp.css";
 
 export type MessageStatus = "sending" | "sent" | "delivered" | "read" | "failed";

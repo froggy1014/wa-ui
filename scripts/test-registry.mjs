@@ -1,6 +1,6 @@
 // Installs every registry item into its own empty project with the shadcn CLI
-// and typechecks the result, so an undeclared file or npm dependency fails here
-// instead of in a user's app. Tests the built output: run `pnpm build` first.
+// then typechecks and builds it, so an undeclared file, npm dependency or theme
+// token fails here instead of in a user's app. Tests the built output: run `pnpm build` first.
 //
 //   node scripts/test-registry.mjs [item ...]
 import { execFile } from "node:child_process";
@@ -16,6 +16,8 @@ const ROOT = resolve(import.meta.dirname, "..");
 const BUILT = join(ROOT, "out/r");
 const SOURCE_DIR = "components/ui/whatsapp";
 const CONCURRENCY = 4;
+// Keeps a hung npm registry from outliving the CI job before results print.
+const TIMEOUT = 90_000;
 
 const readJson = async (path) => JSON.parse(await readFile(path, "utf8"));
 
@@ -30,7 +32,7 @@ async function createBaseProject(dir) {
       name: "registry-fixture",
       private: true,
       dependencies: pick(dependencies, ["react", "react-dom", "clsx", "tailwind-merge"]),
-      devDependencies: pick(devDependencies, ["@types/react", "@types/react-dom", "tailwindcss", "typescript"]),
+      devDependencies: pick(devDependencies, ["@types/react", "@types/react-dom", "@tailwindcss/vite", "tailwindcss", "typescript", "vite"]),
     },
     // Mirrors the strict flags of the Vite React template.
     "tsconfig.json": {
@@ -41,9 +43,12 @@ async function createBaseProject(dir) {
         moduleResolution: "bundler",
         jsx: "react-jsx",
         strict: true,
+        noUnusedLocals: true,
+        noUnusedParameters: true,
         verbatimModuleSyntax: true,
         skipLibCheck: true,
         noEmit: true,
+        types: ["vite/client"],
         paths: { "@/*": ["./src/*"] },
       },
       include: ["src"],
@@ -61,26 +66,42 @@ async function createBaseProject(dir) {
     await writeFile(join(dir, name), JSON.stringify(content, null, 2));
   }
   await writeFile(join(dir, "src/index.css"), '@import "tailwindcss";\n');
+  await writeFile(join(dir, "index.html"), '<script type="module" src="/src/main.ts"></script>\n');
+  await writeFile(
+    join(dir, "vite.config.mjs"),
+    `import tailwindcss from "@tailwindcss/vite";
+export default { plugins: [tailwindcss()], resolve: { alias: { "@": import.meta.dirname + "/src" } } };
+`
+  );
   await cp(join(ROOT, "lib/utils.ts"), join(dir, "src/lib/utils.ts"));
-  await exec("npm", ["install", "--ignore-scripts", "--no-audit", "--no-fund"], { cwd: dir });
+  await exec("npm", ["install", "--ignore-scripts", "--no-audit", "--no-fund"], { cwd: dir, timeout: TIMEOUT });
 }
 
-/** Things tsc can't see: missing stylesheets, public assets, mangled binaries. */
-async function checkAssets(item, dir) {
+/** Things tsc and the bundler can't see: public assets and mangled binaries. */
+function checkFiles(item) {
   const errors = [];
   for (const { target, content } of item.files) {
     if (content.includes("�")) {
       errors.push(`${target}: binary file, registry JSON can only carry text`);
     }
     if (!target.endsWith(".tsx")) continue;
-    for (const [, path] of content.matchAll(/^import "@\/([^"]+)";/gm)) {
-      if (!existsSync(join(dir, "src", path))) errors.push(`${target}: missing ${path}`);
-    }
     for (const [, path] of content.matchAll(/["'(](\/[\w./-]+\.(?:png|jpe?g|webp|gif|svg))["')]/g)) {
       errors.push(`${target}: uses public asset ${path}, inline it instead`);
     }
   }
   return errors;
+}
+
+/** Every `wa` utility the item uses must exist in the CSS the app ships. */
+async function checkStyles(item, dir) {
+  const assets = join(dir, "dist/assets");
+  const sheets = (await readdir(assets)).filter((f) => f.endsWith(".css"));
+  const css = (await Promise.all(sheets.map((f) => readFile(join(assets, f), "utf8")))).join("\n");
+  const source = item.files.filter((f) => f.target.endsWith(".tsx")).map((f) => f.content).join("\n");
+  const used = new Set(source.match(/(?<![\w-])[a-z]+(?:-[a-z]+)*-wa(?:-[a-z0-9]+)*(?![\w-])/g));
+  return [...used]
+    .filter((name) => !new RegExp(`${name}(?![\\w-])`).test(css))
+    .map((name) => `no CSS generated for "${name}"`);
 }
 
 async function testItem(name, url, base, workspace) {
@@ -89,10 +110,21 @@ async function testItem(name, url, base, workspace) {
     await cp(base, dir, { recursive: true, verbatimSymlinks: true });
     await exec(join(ROOT, "node_modules/.bin/shadcn"), ["add", `${url}/${name}.json`, "--yes", "--cwd", dir], {
       cwd: dir,
-      timeout: 180_000,
+      timeout: TIMEOUT,
     });
-    const errors = await checkAssets(await readJson(join(BUILT, `${name}.json`)), dir);
-    await exec(join(dir, "node_modules/.bin/tsc"), [], { cwd: dir }).catch((e) => errors.push(e.stdout.trim()));
+    // Use the item the way an app would, starting from the file it is named after.
+    await writeFile(
+      join(dir, "src/main.ts"),
+      `import "./index.css";\nimport * as item from "@/${SOURCE_DIR}/${name}";\nconsole.log(item);\n`
+    );
+    const item = await readJson(join(BUILT, `${name}.json`));
+    const errors = checkFiles(item);
+    const bin = (tool) => join(dir, "node_modules/.bin", tool);
+    await exec(bin("tsc"), [], { cwd: dir }).catch((e) => errors.push(e.stdout.trim()));
+    if (!errors.length) {
+      await exec(bin("vite"), ["build"], { cwd: dir });
+      errors.push(...(await checkStyles(item, dir)));
+    }
     return errors;
   } catch (e) {
     return [[e.message, e.stdout, e.stderr].filter(Boolean).join("\n").trim()];

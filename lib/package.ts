@@ -16,6 +16,7 @@ interface RegistryItem {
   description: string;
   registryDependencies?: string[];
   dependencies?: string[];
+  cssVars?: { theme?: Record<string, string> };
   files: RegistryFile[];
   categories?: string[];
 }
@@ -26,6 +27,23 @@ interface Registry {
   homepage: string;
   items: RegistryItem[];
 }
+
+/**
+ * Tailwind only generates utilities like `bg-wa-*` for theme variables it finds
+ * in the app's main stylesheet, not in a CSS file a component imports. Sending
+ * the `@theme` block as `cssVars.theme` makes the shadcn CLI write it there.
+ */
+const getThemeVars = (css: string): Record<string, string> => {
+  const theme = css.match(/@theme inline \{([\s\S]*?)\n\}/)?.[1];
+  if (!theme) throw new Error("No `@theme inline` block in whatsapp.css");
+
+  return Object.fromEntries(
+    Array.from(theme.matchAll(/^\s*--([\w-]+):\s*([^;]+);/gm), ([, name, value]) => [
+      name,
+      value.replace(/\s+/g, " "),
+    ])
+  );
+};
 
 export const getPackage = async (packageName: string) => {
   const registryPath = join(process.cwd(), "registry.json");
@@ -48,9 +66,12 @@ export const getPackage = async (packageName: string) => {
     })
   );
 
+  const tokens = filesWithContent.find((file) => file.path.endsWith("/whatsapp.css"));
+
   return {
     $schema: "https://ui.shadcn.com/schema/registry-item.json",
     ...packageItem,
+    ...(tokens && { cssVars: { theme: getThemeVars(tokens.content) } }),
     files: filesWithContent,
   };
 };

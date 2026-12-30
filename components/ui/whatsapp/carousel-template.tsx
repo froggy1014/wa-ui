@@ -6,7 +6,7 @@ import { ScrollArea } from "@base-ui/react/scroll-area";
 import { cn } from "@/lib/utils";
 import "@/components/ui/whatsapp/styles/whatsapp.css";
 import type { TemplateButton } from "./template-bubble";
-import { ExternalLinkIcon, FlowIcon } from "./template-icons";
+import { ExternalLinkIcon, FlowIcon, PhoneIcon } from "./template-icons";
 
 export interface CarouselCard {
   imageUrl?: string;
@@ -30,6 +30,9 @@ function CardButton({ button, renderAction }: { button: TemplateButton; renderAc
     <>
       {button.type === "url" && (
         <ExternalLinkIcon width={14} height={14} style={{ filter: "var(--wa-btn-icon-filter)" }} />
+      )}
+      {button.type === "phone_number" && (
+        <PhoneIcon width={14} height={14} style={{ filter: "var(--wa-btn-icon-filter)" }} />
       )}
       {button.type === "flow" && (
         <FlowIcon width={14} height={14} style={{ filter: "var(--wa-btn-icon-filter)" }} />
