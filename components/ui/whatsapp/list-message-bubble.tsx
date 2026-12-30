@@ -97,7 +97,7 @@ const ListMessageBubble = React.forwardRef<HTMLDivElement, ListMessageBubbleProp
         <Drawer.Root open={open} onOpenChange={setOpen}>
           <Drawer.Portal>
             <Drawer.Backdrop className="fixed inset-0 z-40 bg-black/40 transition-opacity duration-300 data-[starting-style]:opacity-0 data-[ending-style]:opacity-0" />
-            <Drawer.Popup className="fixed bottom-0 left-0 right-0 z-50 max-h-[75vh] overflow-y-auto rounded-t-2xl bg-wa-panel-bg outline-none transition-transform duration-300 ease-out data-[starting-style]:translate-y-full data-[ending-style]:translate-y-full">
+            <Drawer.Popup className="fixed bottom-0 left-0 right-0 z-50 mx-auto max-w-[480px] max-h-[75vh] overflow-y-auto rounded-t-2xl bg-wa-panel-bg outline-none transition-transform duration-300 ease-out data-[starting-style]:translate-y-full data-[ending-style]:translate-y-full">
               <div className="sticky top-0 flex justify-center bg-wa-panel-bg pt-3 pb-2">
                 <div className="h-1 w-10 rounded-full bg-wa-gray-300" />
               </div>

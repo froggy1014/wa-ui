@@ -7,10 +7,14 @@ import { Radio } from "@base-ui/react/radio";
 import { cn } from "@/lib/utils";
 import "@/components/ui/whatsapp/styles/whatsapp.css";
 
+export type CallPermissionChoice = "always" | "temporarily" | "not_now";
+
 export interface CallPermissionBubbleProps
   extends React.HTMLAttributes<HTMLDivElement> {
   bizName?: string;
   timestamp?: string;
+  /** Called with the visitor's choice; the sheet closes after it. */
+  onChoose?: (choice: CallPermissionChoice) => void;
 }
 
 // ─── Bubble ───────────────────────────────────────────────────────────────────
@@ -18,7 +22,7 @@ export interface CallPermissionBubbleProps
 const CallPermissionBubble = React.forwardRef<
   HTMLDivElement,
   CallPermissionBubbleProps
->(({ className, bizName = "{BIZ_NAME}", timestamp, ...props }, ref) => {
+>(({ className, bizName = "{BIZ_NAME}", timestamp, onChoose, ...props }, ref) => {
   const [open, setOpen] = React.useState(false);
 
   return (
@@ -69,8 +73,12 @@ const CallPermissionBubble = React.forwardRef<
 
             <Drawer.Portal>
               <Drawer.Backdrop className="fixed inset-0 z-40 bg-black/40 transition-opacity duration-300 data-[starting-style]:opacity-0 data-[ending-style]:opacity-0" />
-              <Drawer.Popup className="fixed bottom-0 left-0 right-0 z-50 rounded-t-2xl bg-wa-panel-bg outline-none transition-transform duration-300 ease-out data-[starting-style]:translate-y-full data-[ending-style]:translate-y-full">
-                <CallPermissionSheet bizName={bizName} onClose={() => setOpen(false)} />
+              <Drawer.Popup className="fixed bottom-0 left-0 right-0 z-50 mx-auto max-w-[480px] rounded-t-2xl bg-wa-panel-bg outline-none transition-transform duration-300 ease-out data-[starting-style]:translate-y-full data-[ending-style]:translate-y-full">
+                <CallPermissionSheet
+                  bizName={bizName}
+                  onClose={() => setOpen(false)}
+                  onChoose={onChoose && ((choice) => { onChoose(choice); setOpen(false); })}
+                />
               </Drawer.Popup>
             </Drawer.Portal>
           </Drawer.Root>
@@ -86,11 +94,13 @@ CallPermissionBubble.displayName = "CallPermissionBubble";
 interface CallPermissionSheetProps {
   bizName?: string;
   onClose?: () => void;
+  onChoose?: (choice: CallPermissionChoice) => void;
 }
 
 function CallPermissionSheet({
   bizName = "{BIZ_NAME}",
   onClose,
+  onChoose,
 }: CallPermissionSheetProps) {
   const [value, setValue] = React.useState<string>("");
 
@@ -133,7 +143,7 @@ function CallPermissionSheet({
       {/* Radio options */}
       <RadioGroup
         value={value}
-        onValueChange={setValue}
+        onValueChange={(next) => { setValue(next); onChoose?.(next as CallPermissionChoice); }}
         className="px-4"
         aria-label="Call permission"
       >

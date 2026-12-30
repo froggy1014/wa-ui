@@ -57,6 +57,28 @@
       ]
     },
     {
+      "name": "filter-chips",
+      "type": "registry:component",
+      "title": "Filter Chips",
+      "description": "WhatsApp chat list filters: a row of chips (All, Unread, Groups) with one always active.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/whatsapp/filter-chips.tsx",
+          "type": "registry:component",
+          "target": "components/ui/whatsapp/filter-chips.tsx"
+        },
+        {
+          "path": "components/ui/whatsapp/styles/whatsapp.css",
+          "type": "registry:file",
+          "target": "components/ui/whatsapp/styles/whatsapp.css"
+        }
+      ]
+    },
+    {
       "name": "chat-header",
       "type": "registry:component",
       "title": "Chat Header",
