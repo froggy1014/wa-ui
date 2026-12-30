@@ -126,7 +126,7 @@ export default function OpengraphImage() {
               fontSize: 24,
             }}
           >
-            npx shadcn@latest add ui.meta-cloud-api.site/r/chat-bubble.json
+            npx shadcn@latest add @wa-ui/chat-bubble
           </div>
         </div>
       </div>

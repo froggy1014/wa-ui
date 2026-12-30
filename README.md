@@ -15,7 +15,7 @@ If you're building on top of WhatsApp — whether it's a SaaS platform, a custom
 ## Install
 
 ```bash
-npx shadcn@latest add https://ui.meta-cloud-api.site/r/chat-bubble.json
+npx shadcn@latest add @wa-ui/chat-bubble
 ```
 
 Each component is independent — install only what you need.
