@@ -16,33 +16,36 @@ const STYLES: Record<string, string> = {
   "`": "rounded bg-black/[0.06] px-1 font-mono text-[13px] dark:bg-white/[0.08]",
 };
 
-function formatInline(text: string, key: string): React.ReactNode[] {
+/** Draws the plain parts of a text, between the formatted ones. */
+type RenderPlain = (text: string, key: string) => React.ReactNode;
+
+function formatInline(text: string, key: string, plain: RenderPlain): React.ReactNode[] {
   const out: React.ReactNode[] = [];
   let last = 0;
   let i = 0;
   for (const m of text.matchAll(INLINE_RE)) {
     const [whole, lead, marker, inner] = m;
     const start = (m.index ?? 0) + lead.length;
-    if (start > last) out.push(text.slice(last, start));
+    if (start > last) out.push(plain(text.slice(last, start), `${key}-p${i}`));
     const Tag = marker === "`" ? "code" : marker === "~" ? "s" : marker === "_" ? "em" : "strong";
     out.push(
       <Tag key={`${key}-${i++}`} className={STYLES[marker]}>
-        {marker === "`" ? inner : formatInline(inner, `${key}-${i}`)}
+        {marker === "`" ? inner : formatInline(inner, `${key}-${i}`, plain)}
       </Tag>
     );
     last = (m.index ?? 0) + whole.length;
   }
-  if (last < text.length) out.push(text.slice(last));
+  if (last < text.length) out.push(plain(text.slice(last), `${key}-p${i}`));
   return out;
 }
 
-function formatText(text: string, key: string): React.ReactNode[] {
+function formatText(text: string, key: string, plain: RenderPlain): React.ReactNode[] {
   const out: React.ReactNode[] = [];
   let last = 0;
   let i = 0;
   for (const m of text.matchAll(URL_RE)) {
     const start = m.index ?? 0;
-    if (start > last) out.push(...formatInline(text.slice(last, start), `${key}-t${i}`));
+    if (start > last) out.push(...formatInline(text.slice(last, start), `${key}-t${i}`, plain));
     out.push(
       <a
         key={`${key}-u${i++}`}
@@ -56,18 +59,18 @@ function formatText(text: string, key: string): React.ReactNode[] {
     );
     last = start + m[0].length;
   }
-  if (last < text.length) out.push(...formatInline(text.slice(last), `${key}-t${i}`));
+  if (last < text.length) out.push(...formatInline(text.slice(last), `${key}-t${i}`, plain));
   return out;
 }
 
 /** WhatsApp text formatting: *bold*, _italic_, ~strike~, `code`, ```block``` and clickable links. */
-export function formatWhatsAppText(text: string): React.ReactNode[] {
+export function formatWhatsAppText(text: string, plain: RenderPlain = (part) => part): React.ReactNode[] {
   const out: React.ReactNode[] = [];
   let last = 0;
   let i = 0;
   for (const m of text.matchAll(BLOCK_RE)) {
     const start = m.index ?? 0;
-    if (start > last) out.push(...formatText(text.slice(last, start), `b${i}`));
+    if (start > last) out.push(...formatText(text.slice(last, start), `b${i}`, plain));
     out.push(
       <code key={`block-${i++}`} className="my-1 block whitespace-pre-wrap rounded bg-black/[0.06] px-2 py-1 font-mono text-[13px] dark:bg-white/[0.08]">
         {m[1].replace(/^\n|\n$/g, "")}
@@ -75,7 +78,7 @@ export function formatWhatsAppText(text: string): React.ReactNode[] {
     );
     last = start + m[0].length;
   }
-  if (last < text.length) out.push(...formatText(text.slice(last), `b${i}`));
+  if (last < text.length) out.push(...formatText(text.slice(last), `b${i}`, plain));
   return out;
 }
 

@@ -11,7 +11,7 @@ const installCommand = (name: string) => `npx shadcn@latest add @wa-ui/${name}`;
 const CATEGORY_ORDER = [
   { label: "Chat", names: ["chat-bubble", "chat-header", "chat-list-item", "chat-menu", "filter-chips", "message-input", "message-status", "date-separator", "typing-indicator"] },
   { label: "Media", names: ["image-bubble", "video-bubble", "voice-message-bubble", "file-attachment-bubble", "sticker-bubble"] },
-  { label: "Templates & Interactive", names: ["template-bubble", "carousel-template", "interactive-button-bubble", "interactive-reply-bubble", "list-message-bubble", "cta-url-bubble", "call-permission"] },
+  { label: "Templates & Interactive", names: ["template-bubble", "carousel-template", "interactive-button-bubble", "interactive-reply-bubble", "list-message-bubble", "cta-url-bubble", "call-permission", "flow-screen"] },
   { label: "Extras", names: ["reaction", "reaction-pill", "action-button", "contact-bubble", "location-bubble", "reply-preview", "forwarded-label", "system-message-bubble", "unsupported-message-bubble"] },
 ];
 

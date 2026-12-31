@@ -283,6 +283,31 @@
           "target": "components/ui/whatsapp/template-icons.tsx"
         },
         {
+          "path": "components/ui/whatsapp/message-text.tsx",
+          "type": "registry:component",
+          "target": "components/ui/whatsapp/message-text.tsx"
+        },
+        {
+          "path": "components/ui/whatsapp/styles/whatsapp.css",
+          "type": "registry:file",
+          "target": "components/ui/whatsapp/styles/whatsapp.css"
+        }
+      ]
+    },
+    {
+      "name": "flow-screen",
+      "type": "registry:component",
+      "title": "Flow Screen",
+      "description": "Renders a WhatsApp Flow JSON document as the sheet people see in the chat: fields, validation, screen navigation and the submitted payload.",
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/ui/whatsapp/flow-screen.tsx",
+          "type": "registry:component",
+          "target": "components/ui/whatsapp/flow-screen.tsx"
+        },
+        {
           "path": "components/ui/whatsapp/styles/whatsapp.css",
           "type": "registry:file",
           "target": "components/ui/whatsapp/styles/whatsapp.css"
@@ -316,6 +341,11 @@
           "path": "components/ui/whatsapp/template-icons.tsx",
           "type": "registry:component",
           "target": "components/ui/whatsapp/template-icons.tsx"
+        },
+        {
+          "path": "components/ui/whatsapp/message-text.tsx",
+          "type": "registry:component",
+          "target": "components/ui/whatsapp/message-text.tsx"
         },
         {
           "path": "components/ui/whatsapp/styles/whatsapp.css",

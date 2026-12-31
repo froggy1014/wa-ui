@@ -16,6 +16,7 @@ import { VoiceMessageBubble } from "@/components/ui/whatsapp/voice-message-bubbl
 import { FileAttachmentBubble } from "@/components/ui/whatsapp/file-attachment-bubble";
 import { StickerBubble } from "@/components/ui/whatsapp/sticker-bubble";
 import { TemplateBubble } from "@/components/ui/whatsapp/template-bubble";
+import { FlowScreen, type FlowDefinition } from "@/components/ui/whatsapp/flow-screen";
 import { CarouselTemplate } from "@/components/ui/whatsapp/carousel-template";
 import { InteractiveButtonBubble } from "@/components/ui/whatsapp/interactive-button-bubble";
 import { InteractiveReplyBubble } from "@/components/ui/whatsapp/interactive-reply-bubble";
@@ -33,6 +34,51 @@ import { SystemMessageBubble } from "@/components/ui/whatsapp/system-message-bub
 import { UnsupportedMessageBubble } from "@/components/ui/whatsapp/unsupported-message-bubble";
 
 const IMG = "https://picsum.photos/seed/wa-ui-preview/400/280";
+
+const BOOKING_FLOW: FlowDefinition = {
+  version: "7.3",
+  screens: [
+    {
+      id: "BOOKING",
+      title: "Book a table",
+      layout: {
+        type: "SingleColumnLayout",
+        children: [
+          { type: "TextSubheading", text: "When should we expect you?" },
+          { type: "DatePicker", name: "date", label: "Date", required: true },
+          {
+            type: "Dropdown", name: "time", label: "Time", required: true,
+            "data-source": [{ id: "18", title: "6:00 PM" }, { id: "19", title: "7:00 PM" }],
+          },
+          {
+            type: "RadioButtonsGroup", name: "seat", label: "Seating", required: true,
+            "data-source": [{ id: "in", title: "Indoor" }, { id: "out", title: "Terrace" }],
+          },
+          { type: "Footer", label: "Continue", "on-click-action": { name: "navigate", next: { type: "screen", name: "CONTACT" }, payload: {} } },
+        ],
+      },
+    },
+    {
+      id: "CONTACT",
+      title: "Your details",
+      terminal: true,
+      layout: {
+        type: "SingleColumnLayout",
+        children: [
+          { type: "TextInput", name: "name", label: "Name", required: true },
+          { type: "TextArea", name: "notes", label: "Notes" },
+          {
+            type: "Footer", label: "Book table",
+            "on-click-action": {
+              name: "complete",
+              payload: { date: "${screen.BOOKING.form.date}", time: "${screen.BOOKING.form.time}", name: "${form.name}" },
+            },
+          },
+        ],
+      },
+    },
+  ],
+};
 
 const PREVIEWS: Record<string, () => React.ReactNode> = {
   "chat-bubble": () => (
@@ -100,6 +146,9 @@ const PREVIEWS: Record<string, () => React.ReactNode> = {
   ),
   "sticker-bubble": () => (
     <StickerBubble variant="outgoing" src="https://em-content.zobj.net/source/apple/391/waving-hand_1f44b.png" alt="wave" timestamp="10:24" status="read" showTail />
+  ),
+  "flow-screen": () => (
+    <FlowScreen flow={BOOKING_FLOW} businessName="Luma Bistro" className="mx-auto" />
   ),
   "template-bubble": () => (
     <div className="space-y-1">
@@ -327,6 +376,27 @@ const CODE_SNIPPETS: Record<string, string> = {
   status="read"
   showTail
 />`,
+  "flow-screen": `const flow = {
+  version: "7.3",
+  screens: [{
+    id: "BOOKING",
+    title: "Book a table",
+    terminal: true,
+    layout: {
+      type: "SingleColumnLayout",
+      children: [
+        { type: "DatePicker", name: "date", label: "Date", required: true },
+        {
+          type: "Footer",
+          label: "Book table",
+          "on-click-action": { name: "complete", payload: { date: "\${form.date}" } },
+        },
+      ],
+    },
+  }],
+};
+
+<FlowScreen flow={flow} businessName="Luma Bistro" onComplete={console.log} />`,
   "template-bubble": `<TemplateBubble
   variant="incoming"
   header={{ type: "text", text: "Order Update" }}
