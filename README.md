@@ -31,6 +31,7 @@ Each component is independent — install only what you need.
 | `chat-list-item` | Sidebar row with unread badge, mute/pin, delivery status |
 | `message-input` | Compose bar with emoji, attachment, auto-resize, send/voice |
 | `template-bubble` | Meta Business templates — URL, phone, copy_code, flow, OTP, catalog |
+| `flow-screen` | WhatsApp Flow sheet rendered from Flow JSON: fields, validation, navigation |
 | `carousel-template` | Horizontal product cards (Meta carousel template) |
 | `call-permission` | Calling permission request with bottom sheet |
 | `image-bubble` | Single image, 2×2 grid, video with play overlay |
