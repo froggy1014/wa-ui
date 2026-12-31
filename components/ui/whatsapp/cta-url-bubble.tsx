@@ -3,6 +3,7 @@
 import * as React from "react";
 import { Button } from "@base-ui/react/button";
 import { cn } from "@/lib/utils";
+import { MessageText } from "@/components/ui/whatsapp/message-text";
 import { type MessageStatus, MessageStatusIcon } from "./message-status";
 import "@/components/ui/whatsapp/styles/whatsapp.css";
 
@@ -59,7 +60,7 @@ const CtaUrlBubble = React.forwardRef<HTMLDivElement, CtaUrlBubbleProps>(
           )}
         >
           <div className="px-[9px] pb-[7px] pt-[6px]">
-            {body && <p className="text-[14.2px] leading-[19px] text-wa-text-primary">{body}</p>}
+            {body && <p className="text-[14.2px] leading-[19px] text-wa-text-primary whitespace-pre-wrap"><MessageText text={body} /></p>}
             {footer && (
               <p className="mt-[4px] text-[12.5px] leading-[17px] text-wa-text-secondary">{footer}</p>
             )}

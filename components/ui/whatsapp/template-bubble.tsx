@@ -345,21 +345,23 @@ const TemplateBubble = React.forwardRef<HTMLDivElement, TemplateBubbleProps>(
           <Drawer.Root open={open} onOpenChange={setOpen}>
             <Drawer.Portal>
               <Drawer.Backdrop className="fixed inset-0 z-40 bg-black/40 transition-opacity duration-300 data-[starting-style]:opacity-0 data-[ending-style]:opacity-0" />
-              <Drawer.Popup className="font-wa fixed bottom-0 left-0 right-0 z-50 mx-auto max-h-[75vh] max-w-[480px] overflow-y-auto rounded-t-2xl bg-wa-panel-bg pb-6 outline-none transition-transform duration-300 ease-out data-[starting-style]:translate-y-full data-[ending-style]:translate-y-full">
-                <Drawer.Title className="px-4 py-4 text-center text-[16px] font-semibold text-wa-text-primary">All options</Drawer.Title>
-                {buttons.map((btn, i) => (
-                  <div key={i} className="border-t border-wa-border">
-                    <TemplateButtonRow
-                      button={btn}
-                      renderAction={renderAction}
-                      onButtonClick={(button) => {
-                        setOpen(false);
-                        onButtonClick?.(button);
-                      }}
-                    />
-                  </div>
-                ))}
-              </Drawer.Popup>
+              <Drawer.Viewport className="fixed inset-0 z-50 flex items-end justify-center">
+                <Drawer.Popup className="font-wa w-full max-h-[75vh] max-w-[480px] overflow-y-auto rounded-t-2xl bg-wa-panel-bg pb-6 outline-none transition-transform duration-300 ease-out data-[starting-style]:translate-y-full data-[ending-style]:translate-y-full">
+                  <Drawer.Title className="px-4 py-4 text-center text-[16px] font-semibold text-wa-text-primary">All options</Drawer.Title>
+                  {buttons.map((btn, i) => (
+                    <div key={i} className="border-t border-wa-border">
+                      <TemplateButtonRow
+                        button={btn}
+                        renderAction={renderAction}
+                        onButtonClick={(button) => {
+                          setOpen(false);
+                          onButtonClick?.(button);
+                        }}
+                      />
+                    </div>
+                  ))}
+                </Drawer.Popup>
+              </Drawer.Viewport>
             </Drawer.Portal>
           </Drawer.Root>
         )}

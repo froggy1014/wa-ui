@@ -473,6 +473,7 @@
       "registryDependencies": [],
       "files": [
         { "path": "components/ui/whatsapp/interactive-button-bubble.tsx", "type": "registry:component", "target": "components/ui/whatsapp/interactive-button-bubble.tsx" },
+        { "path": "components/ui/whatsapp/message-text.tsx", "type": "registry:component", "target": "components/ui/whatsapp/message-text.tsx" },
         { "path": "components/ui/whatsapp/message-status.tsx", "type": "registry:component", "target": "components/ui/whatsapp/message-status.tsx" },
         { "path": "components/ui/whatsapp/styles/whatsapp.css", "type": "registry:file", "target": "components/ui/whatsapp/styles/whatsapp.css" }
       ]
@@ -486,6 +487,7 @@
       "registryDependencies": [],
       "files": [
         { "path": "components/ui/whatsapp/cta-url-bubble.tsx", "type": "registry:component", "target": "components/ui/whatsapp/cta-url-bubble.tsx" },
+        { "path": "components/ui/whatsapp/message-text.tsx", "type": "registry:component", "target": "components/ui/whatsapp/message-text.tsx" },
         { "path": "components/ui/whatsapp/message-status.tsx", "type": "registry:component", "target": "components/ui/whatsapp/message-status.tsx" },
         { "path": "components/ui/whatsapp/styles/whatsapp.css", "type": "registry:file", "target": "components/ui/whatsapp/styles/whatsapp.css" }
       ]
@@ -499,6 +501,7 @@
       "registryDependencies": [],
       "files": [
         { "path": "components/ui/whatsapp/list-message-bubble.tsx", "type": "registry:component", "target": "components/ui/whatsapp/list-message-bubble.tsx" },
+        { "path": "components/ui/whatsapp/message-text.tsx", "type": "registry:component", "target": "components/ui/whatsapp/message-text.tsx" },
         { "path": "components/ui/whatsapp/message-status.tsx", "type": "registry:component", "target": "components/ui/whatsapp/message-status.tsx" },
         { "path": "components/ui/whatsapp/styles/whatsapp.css", "type": "registry:file", "target": "components/ui/whatsapp/styles/whatsapp.css" }
       ]
