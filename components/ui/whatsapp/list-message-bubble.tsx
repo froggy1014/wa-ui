@@ -4,6 +4,7 @@ import * as React from "react";
 import { Button } from "@base-ui/react/button";
 import { Drawer } from "@base-ui/react/drawer";
 import { cn } from "@/lib/utils";
+import { MessageText } from "@/components/ui/whatsapp/message-text";
 import { type MessageStatus, MessageStatusIcon } from "./message-status";
 import "@/components/ui/whatsapp/styles/whatsapp.css";
 
@@ -70,7 +71,7 @@ const ListMessageBubble = React.forwardRef<HTMLDivElement, ListMessageBubbleProp
           )}
         >
           <div className="px-[9px] pb-[7px] pt-[6px]">
-            <p className="text-[14.2px] leading-[19px] text-wa-text-primary">{body}</p>
+            <p className="text-[14.2px] leading-[19px] text-wa-text-primary whitespace-pre-wrap"><MessageText text={body} /></p>
             {footer && (
               <p className="mt-[4px] text-[12.5px] leading-[17px] text-wa-text-secondary">{footer}</p>
             )}
@@ -97,38 +98,40 @@ const ListMessageBubble = React.forwardRef<HTMLDivElement, ListMessageBubbleProp
         <Drawer.Root open={open} onOpenChange={setOpen}>
           <Drawer.Portal>
             <Drawer.Backdrop className="fixed inset-0 z-40 bg-black/40 transition-opacity duration-300 data-[starting-style]:opacity-0 data-[ending-style]:opacity-0" />
-            <Drawer.Popup className="fixed bottom-0 left-0 right-0 z-50 mx-auto max-w-[480px] max-h-[75vh] overflow-y-auto rounded-t-2xl bg-wa-panel-bg outline-none transition-transform duration-300 ease-out data-[starting-style]:translate-y-full data-[ending-style]:translate-y-full">
-              <div className="sticky top-0 flex justify-center bg-wa-panel-bg pt-3 pb-2">
-                <div className="h-1 w-10 rounded-full bg-wa-gray-300" />
-              </div>
-              <Drawer.Title className="px-4 pb-3 text-[17px] font-semibold text-wa-text-primary">
-                {buttonLabel}
-              </Drawer.Title>
-              <div className="pb-8">
-                {sections.map((section, si) => (
-                  <div key={si}>
-                    {section.title && (
-                      <p className="px-4 py-2 text-[12px] font-semibold uppercase tracking-wide text-wa-text-secondary">
-                        {section.title}
-                      </p>
-                    )}
-                    {section.rows.map((row, ri) => (
-                      <button
-                        key={row.id ?? ri}
-                        type="button"
-                        onClick={() => { onRowSelect?.(row); setOpen(false); }}
-                        className="flex w-full flex-col px-4 py-3 text-left transition-colors hover:bg-wa-hover"
-                      >
-                        <span className="text-[15px] text-wa-text-primary">{row.title}</span>
-                        {row.description && (
-                          <span className="text-[13px] text-wa-text-secondary">{row.description}</span>
-                        )}
-                      </button>
-                    ))}
-                  </div>
-                ))}
-              </div>
-            </Drawer.Popup>
+            <Drawer.Viewport className="fixed inset-0 z-50 flex items-end justify-center">
+              <Drawer.Popup className="w-full max-w-[480px] max-h-[75vh] overflow-y-auto rounded-t-2xl bg-wa-panel-bg outline-none transition-transform duration-300 ease-out data-[starting-style]:translate-y-full data-[ending-style]:translate-y-full">
+                <div className="sticky top-0 flex justify-center bg-wa-panel-bg pt-3 pb-2">
+                  <div className="h-1 w-10 rounded-full bg-wa-gray-300" />
+                </div>
+                <Drawer.Title className="px-4 pb-3 text-[17px] font-semibold text-wa-text-primary">
+                  {buttonLabel}
+                </Drawer.Title>
+                <div className="pb-8">
+                  {sections.map((section, si) => (
+                    <div key={si}>
+                      {section.title && (
+                        <p className="px-4 py-2 text-[12px] font-semibold uppercase tracking-wide text-wa-text-secondary">
+                          {section.title}
+                        </p>
+                      )}
+                      {section.rows.map((row, ri) => (
+                        <button
+                          key={row.id ?? ri}
+                          type="button"
+                          onClick={() => { onRowSelect?.(row); setOpen(false); }}
+                          className="flex w-full flex-col px-4 py-3 text-left transition-colors hover:bg-wa-hover"
+                        >
+                          <span className="text-[15px] text-wa-text-primary">{row.title}</span>
+                          {row.description && (
+                            <span className="text-[13px] text-wa-text-secondary">{row.description}</span>
+                          )}
+                        </button>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              </Drawer.Popup>
+            </Drawer.Viewport>
           </Drawer.Portal>
         </Drawer.Root>
       </div>
